@@ -1,0 +1,10 @@
+#include "engine.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+static int sorted_by_ip(const LogEntry a[], int n){for(int i=1;i<n;i++)if(strcmp(a[i-1].ip,a[i].ip)>0)return 0;return 1;}
+static void test_datasets(void){static LogEntry l[MAX_LOGS];static Alert a[MAX_ALERTS];int n=load_logs("data/attack_logs.csv",l,MAX_LOGS);assert(n==30);assert(detect_threats(l,n,a,MAX_ALERTS)>=4);n=load_logs("data/normal_logs.csv",l,MAX_LOGS);assert(n>0);assert(detect_threats(l,n,a,MAX_ALERTS)==0);assert(load_logs("data/capacity_shock.csv",l,MAX_LOGS)>0);assert(load_logs("data/stress_logs.csv",l,MAX_LOGS)==2000);assert(load_logs("data/missing.csv",l,MAX_LOGS)==0);assert(load_logs("data/attack_logs.csv",l,5)==5);}
+static void test_sort_search(void){LogEntry a[5]={{1,"","9.9.9.9","","","",0},{2,"","1.1.1.1","","","",0},{3,"","5.5.5.5","","","",0},{4,"","2.2.2.2","","","",0},{5,"","7.7.7.7","","","",0}},b[5];memcpy(b,a,sizeof(a));merge_sort(a,0,4);quick_sort(b,0,4);assert(sorted_by_ip(a,5)&&sorted_by_ip(b,5));assert(binary_search_ip(a,5,"5.5.5.5")>=0);assert(recursive_binary_search_ip(a,0,4,"5.5.5.5")>=0);assert(binary_search_ip(a,5,"3.3.3.3")==-1);assert(recursive_binary_search_ip(a,0,4,"3.3.3.3")==-1);}
+static void test_strings(void){const char*t="LOGIN_FAILED malware signature /etc/passwd";const char*p[]={"malware","LOGIN_FAILED","/etc/passwd","absent"};for(int i=0;i<4;i++){int e=i<3;assert(naive_search(t,p[i])==e);assert(kmp_search(t,p[i])==e);assert(rabin_karp_search(t,p[i])==e);assert(finite_automaton_search(t,p[i])==e);}}
+static void test_opt_graph(void){assert(knapsack01((int[]){25,40,30,50},(int[]){2,4,3,5},4,7)==75);assert(knapsack01((int[]){25,40},(int[]){2,4},2,0)==0);assert(prim_demo()==10);assert(ford_fulkerson_demo()==15);{int p[5];assert(dijkstra_demo(p)>=0);assert(p[0]==-1);}}
+int main(void){test_datasets();test_sort_search();test_strings();test_opt_graph();puts("PASS: datasets, detection, boundary, sorting, search, matching, DP, graph and flow tests");return 0;}

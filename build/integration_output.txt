@@ -1,0 +1,261 @@
+
+Default dataset: data/attack_logs.csv
+Auto-loaded 30 security log records. System ready.
+
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: 
+========== SECURITY EVENT OVERVIEW ==========
+Events: 30 | Low: 15 | Medium: 4 | High: 3 | Critical: 8
+Correlated suspicious sources: 4
+Status: ATTENTION REQUIRED
+Note: event severity counts and correlated IP alerts are different metrics.
+
+================ THREAT DETECTION RESULT ================
+
+IP Address   : 45.21.18.7
+Threat Level : CRITICAL
+Threat Score : 100/100
+Evidence     : multiple failed logins; port scanning; login succeeded after failures; sensitive access; malware signature; 
+Action       : BLOCK IP AND INVESTIGATE HOST
+
+IP Address   : 203.0.113.18
+Threat Level : MEDIUM
+Threat Score : 20/100
+Evidence     : port scanning; 
+Action       : REVIEW AND MONITOR HOST
+
+IP Address   : 172.16.0.45
+Threat Level : CRITICAL
+Threat Score : 100/100
+Evidence     : sensitive access; privilege escalation; data exfiltration; 
+Action       : BLOCK IP AND INVESTIGATE HOST
+
+IP Address   : 198.51.100.8
+Threat Level : CRITICAL
+Threat Score : 100/100
+Evidence     : sensitive access; malware signature; 
+Action       : BLOCK IP AND INVESTIGATE HOST
+=========================================================
+
+========== SIMULATED INCIDENT RESPONSE ==========
+Simulation only: this program does NOT modify the real laptop.
+
+Incident 01 | Source: 45.21.18.7 | CRITICAL (100/100)
+Type: Malware / suspicious execution
+Evidence timeline:
+  10:06 LOGIN_FAILED           incorrect root password
+  10:07 LOGIN_FAILED           second authentication failure
+  10:08 LOGIN_FAILED           third authentication failure
+  10:09 PORT_SCAN              SSH and database ports probed
+  10:10 LOGIN_SUCCESS          login after repeated failures
+  10:11 SENSITIVE_ACCESS       system account file requested
+  10:12 MALWARE_SIGNATURE      suspicious malware payload signature
+[CONTAINED - SIMULATED] QUARANTINE simulated suspicious file
+[DENIED - SIMULATED] Further events from this source would be rejected.
+
+Incident 02 | Source: 203.0.113.18 | MEDIUM (20/100)
+Type: Network port scanning
+Evidence timeline:
+  10:14 PORT_SCAN              multiple network service ports probed
+  10:15 LOGIN_FAILED           unauthorized remote authentication
+  10:16 PORT_SCAN              repeated SSH port scan
+[REVIEW] Analyst investigation recommended; no automatic containment.
+
+Incident 03 | Source: 172.16.0.45 | CRITICAL (100/100)
+Type: Possible data exfiltration
+Evidence timeline:
+  10:18 PRIVILEGE_ESCALATION   unexpected administrator privilege request
+  10:19 SENSITIVE_ACCESS       confidential database opened
+  10:20 DATA_EXFILTRATION      unusually large outbound transfer
+[CONTAINED - SIMULATED] DENY simulated outbound transfer
+[DENIED - SIMULATED] Further events from this source would be rejected.
+
+Incident 04 | Source: 198.51.100.8 | CRITICAL (100/100)
+Type: Malware / suspicious execution
+Evidence timeline:
+  10:22 MALWARE_SIGNATURE      ransomware signature in downloaded file
+  10:23 SENSITIVE_ACCESS       restricted folder access attempted
+[CONTAINED - SIMULATED] QUARANTINE simulated suspicious file
+[DENIED - SIMULATED] Further events from this source would be rejected.
+
+Summary: 4 suspicious source(s), 3 simulated containment(s), 1 review(s).
+Final status: SIMULATED THREATS CONTAINED; REVIEW REMAINS REQUIRED
+Algorithms: signature matching, event correlation, response optimization.
+
+--- Threat Trend & Divide-and-Conquer Analytics ---
+
+=== DIVIDE & CONQUER MODULES ===
+Maximum Subarray: peak suspicious-window score = 10
+Fast Exponentiation: 3^10 = 59049
+Celebrity Identification: central trusted host/user index = 1
+Classical Matrix Multiply result: [[19,22],[43,50]]
+Strassen Matrix Multiply result : [[19,22],[43,50]]
+Complexity notes: max-subarray O(n log n), fast-power O(log n), classical O(n^3), Strassen ~O(n^2.807).
+
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: 
+========== MALICIOUS PATTERN / SIGNATURE SEARCH ==========
+Search suspicious IPs, users, events, files or malware signatures.
+Examples: malware, /etc/passwd, LOGIN_FAILED, root, PORT_SCAN, 45.21.18.7
+Enter suspicious pattern: 
+Pattern searched: "malware"
+Match found: YES
+
+Matching log records:
+ID 12 | 10:12 | 45.21.18.7 | root | MALWARE_SIGNATURE | suspicious malware payload signature | sev=10
+
+Algorithm            Matches    Time(ms)    
+------------------------------------------------
+Naive Search         1          0.016000
+Rabin-Karp           1          0.011000
+KMP                  1          0.012000
+Finite Automaton     1          0.013000
+
+Result: 1 log record(s) contain the requested signature.
+===========================================================
+
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: 
+===================== DAA ALGORITHM BENCHMARK =====================
+Loaded dataset records: 30
+Synthetic copies are used only to test scalability.
+
+SORTING SCALABILITY (IP field)
+Records    Merge Sort(ms)   Quick Sort(ms)  
+------------------------------------------------
+100        0.050            0.067           
+1000       0.732            3.889           
+10000      25.072           348.385         
+
+BINARY SEARCH COMPARISON (target 203.0.113.18)
+Iterative: 0.000000 ms
+Recursive: 0.001000 ms
+
+STRING MATCHING (pattern: malware)
+Algorithm            Matches    Time(ms)    
+Naive                1          0.011000
+Rabin-Karp           1          0.010000
+KMP                  1          0.010000
+Finite Automaton     1          0.011000
+
+Benchmark completed. Compare empirical timing with theoretical complexity.
+===================================================================
+
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: Exported 4 incident(s) to results/incident_report.csv
+
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: 
+==============================================================
+                    DAA ALGORITHM EXPLORER
+==============================================================
+The same algorithms used by the cybersecurity engine can be
+demonstrated here individually for DAA analysis and viva.
+--------------------------------------------------------------
+1  Divide & Conquer algorithms
+2  Greedy algorithms
+3  Dynamic Programming algorithms
+4  Backtracking & Branch-and-Bound algorithms
+5  Flow, Matching & Number Theory algorithms
+6  String-Matching algorithm comparison
+7  Run complete algorithm demonstration
+0  Return to Cybersecurity Engine
+Explorer choice: 
+==============================================================
+       CYBERSECURITY LOG THREAT DETECTION ENGINE (C17)
+==============================================================
+Dataset: data/attack_logs.csv         Records: 30
+--------------------------------------------------------------
+1  Load logs
+2  Display logs
+3  Detect threats
+4  Search IP
+5  Sort logs
+6  Attack graph analysis
+7  Optimize security response
+8  Pattern/signature search
+9  Run full DAA benchmark & comparison
+10 Export alerts & analysis report
+11 DAA Algorithm Explorer (viva / individual demonstrations)
+0  Exit
+Choice: 

@@ -1,0 +1,13 @@
+id,time,ip,user,event,detail,severity
+1,11:01,192.168.1.10,alice,LOGIN_SUCCESS,normal login,1
+2,11:02,45.21.18.7,root,LOGIN_FAILED,failed login,5
+3,11:03,45.21.18.7,root,LOGIN_FAILED,failed login,5
+4,11:04,45.21.18.7,root,LOGIN_FAILED,failed login,5
+5,11:05,45.21.18.7,root,PORT_SCAN,SSH ports probed,8
+6,11:06,45.21.18.7,root,LOGIN_SUCCESS,suspicious success,9
+7,11:07,45.21.18.7,root,MALWARE_SIGNATURE,malware signature detected,10
+8,11:08,172.16.0.45,admin,PRIVILEGE_ESCALATION,unauthorized privilege request,10
+9,11:09,172.16.0.45,admin,DATA_EXFILTRATION,large outbound transfer,10
+10,11:10,198.51.100.8,unknown,MALWARE_SIGNATURE,suspicious binary signature,10
+11,11:11,203.0.113.18,unknown,PORT_SCAN,multiple port scan,8
+12,11:12,192.168.1.11,bob,FILE_READ,normal file access,1

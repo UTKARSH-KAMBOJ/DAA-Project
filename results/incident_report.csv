@@ -1,0 +1,5 @@
+incident_id,source_ip,severity,score,simulated_action,evidence
+1,172.16.0.45,CRITICAL,100,SIMULATED_CONTAINMENT,"sensitive access; privilege escalation; data exfiltration; "
+2,198.51.100.8,CRITICAL,100,SIMULATED_CONTAINMENT,"sensitive access; malware signature; "
+3,203.0.113.18,MEDIUM,20,REVIEW_REQUIRED,"port scanning; "
+4,45.21.18.7,CRITICAL,100,SIMULATED_CONTAINMENT,"multiple failed logins; port scanning; login succeeded after failures; sensitive access; malware signature; "

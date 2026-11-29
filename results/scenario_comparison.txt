@@ -1,0 +1,8 @@
+CYBERSECURITY ENGINE - MINIMUM DEMONSTRATION SCENARIOS
+
+NORMAL           records=3     alerts=0    critical=0    high=0    medium=0    detection_ms=0.106
+CAPACITY_SHOCK   records=12    alerts=4    critical=3    high=0    medium=1    detection_ms=0.107
+LARGE_STRESS     records=2000  alerts=6    critical=6    high=0    medium=0    detection_ms=1.079
+
+Compare alert counts, severity mix and measured detection time.
+Empirical times depend on hardware/compiler and are not fixed complexity claims.

@@ -1,0 +1,13 @@
+CYBER THREAT ENGINE - WINDOWS GCC QUICK START
+
+1) Open PowerShell in this folder.
+2) Compile (C11 is used for compatibility with older GCC; the source is C17-compatible):
+
+gcc -std=c11 -Iinclude src\main.c src\backtracking_bnb.c src\benchmark.c src\divide_conquer.c src\dynamic_programming.c src\flow_matching_crt.c src\graph_algorithms.c src\greedy.c src\log_manager.c src\optimization.c src\searching.c src\security_operations.c src\sorting.c src\string_matching.c src\threat_detection.c -o cyber_threat_engine.exe
+
+3) Run:
+.\cyber_threat_engine.exe
+
+Recommended viva demo: 2 -> 3 -> 4 -> 5(then 1) -> 6 -> 7 -> 8(search malware) -> 11(then 8).
+
+Important: main log/alert arrays are static in this delivery to avoid Windows stack-overflow on startup.

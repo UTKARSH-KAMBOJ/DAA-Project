@@ -1,0 +1,4 @@
+id,time,ip,user,event,detail,severity
+1,09:00,10.0.0.2,alice,LOGIN_SUCCESS,normal login,1
+2,09:10,10.0.0.3,bob,FILE_READ,notes.txt,1
+3,09:20,10.0.0.2,alice,LOGOUT,normal logout,1

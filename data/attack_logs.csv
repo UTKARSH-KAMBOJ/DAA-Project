@@ -1,0 +1,31 @@
+id,time,ip,user,event,detail,severity
+1,10:01,192.168.1.10,alice,LOGIN_SUCCESS,normal workstation login,1
+2,10:02,192.168.1.11,bob,FILE_READ,coursework file opened,1
+3,10:03,192.168.1.12,carol,LOGIN_SUCCESS,normal login,1
+4,10:04,192.168.1.10,alice,FILE_READ,notes accessed,1
+5,10:05,10.0.0.22,david,LOGIN_SUCCESS,authorized remote login,2
+6,10:06,45.21.18.7,root,LOGIN_FAILED,incorrect root password,5
+7,10:07,45.21.18.7,root,LOGIN_FAILED,second authentication failure,5
+8,10:08,45.21.18.7,root,LOGIN_FAILED,third authentication failure,6
+9,10:09,45.21.18.7,root,PORT_SCAN,SSH and database ports probed,8
+10,10:10,45.21.18.7,root,LOGIN_SUCCESS,login after repeated failures,9
+11,10:11,45.21.18.7,root,SENSITIVE_ACCESS,system account file requested,9
+12,10:12,45.21.18.7,root,MALWARE_SIGNATURE,suspicious malware payload signature,10
+13,10:13,192.168.1.11,bob,LOGOUT,normal session closed,1
+14,10:14,203.0.113.18,unknown,PORT_SCAN,multiple network service ports probed,7
+15,10:15,203.0.113.18,unknown,LOGIN_FAILED,unauthorized remote authentication,5
+16,10:16,203.0.113.18,unknown,PORT_SCAN,repeated SSH port scan,8
+17,10:17,192.168.1.12,carol,FILE_READ,shared notes accessed,1
+18,10:18,172.16.0.45,admin,PRIVILEGE_ESCALATION,unexpected administrator privilege request,10
+19,10:19,172.16.0.45,admin,SENSITIVE_ACCESS,confidential database opened,9
+20,10:20,172.16.0.45,admin,DATA_EXFILTRATION,unusually large outbound transfer,10
+21,10:21,10.0.0.22,david,FILE_READ,regular report opened,1
+22,10:22,198.51.100.8,unknown,MALWARE_SIGNATURE,ransomware signature in downloaded file,10
+23,10:23,198.51.100.8,unknown,SENSITIVE_ACCESS,restricted folder access attempted,9
+24,10:24,192.168.1.10,alice,LOGOUT,normal logout,1
+25,10:25,192.168.1.13,emma,LOGIN_SUCCESS,authorized login,1
+26,10:26,192.168.1.13,emma,FILE_READ,assignment opened,1
+27,10:27,10.0.0.25,frank,LOGIN_FAILED,one mistyped password,2
+28,10:28,192.168.1.14,grace,LOGIN_SUCCESS,normal login,1
+29,10:29,192.168.1.14,grace,FILE_READ,public file accessed,1
+30,10:30,192.168.1.13,emma,LOGOUT,normal logout,1
